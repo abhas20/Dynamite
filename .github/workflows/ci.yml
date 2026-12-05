@@ -41,6 +41,7 @@ jobs:
         run: pnpm --filter server run test
         env:
           NODE_ENV: "test"
+          DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
           BETTER_AUTH_SECRET: "ci-secret-key-at-least-32-characters-long"
           BETTER_AUTH_URL: "http://localhost:5000"
           FRONTEND_URL: "http://localhost:3000"
