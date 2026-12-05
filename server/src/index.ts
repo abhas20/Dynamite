@@ -34,7 +34,9 @@ app.get("/device", async (req,res)=>{
     res.redirect(`${URL}/device?user_code=${user_code}`);
 })
 
-app.listen(PORT, ()=>{
-    console.log(`Server is at port ${PORT}`)
-})
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
+    console.log(`Server is at port ${PORT}`);
+  });
+}
 

@@ -1,0 +1,86 @@
+name: CI - Tests & Build
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Tests & Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm --filter server exec prisma generate
+        env:
+          DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+
+      - name: Run Backend Tests
+        run: pnpm --filter server run test
+        env:
+          NODE_ENV: "test"
+          BETTER_AUTH_SECRET: "ci-secret-key-at-least-32-characters-long"
+          BETTER_AUTH_URL: "http://localhost:5000"
+          FRONTEND_URL: "http://localhost:3000"
+          REDIS_URL: "redis://localhost:6379"
+
+      - name: Build Server
+        run: pnpm --filter server run build
+
+  frontend:
+    name: Frontend (Lint, Tests & Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint Frontend
+        run: pnpm --filter client run lint
+
+      - name: Run Frontend Tests
+        run: pnpm --filter client run test
+
+      - name: Build Frontend
+        run: pnpm --filter client run build
+        env:
+          NEXT_PUBLIC_FRONTEND_URL: "http://localhost:3000"
+          NEXT_PUBLIC_BACKEND_URL: "http://localhost:5000"

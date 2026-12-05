@@ -1,17 +1,17 @@
 {
-    "name": "dynamite-cli-blast",
-    "version": "0.0.1",
-    "private": true,
-    "type": "module",
-
-    "scripts": {
-        "dev": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run dev",
-        "build": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run build",
-        "start": "pnpm -w -r --filter \"./server...\" run start",
-        "lint": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run lint"
-    },
-
-    "dependencies": {},
-
-    "devDependencies": {}
+  "name": "dynamite-cli-blast",
+  "description": "An AI-powered CLI tool for developers to ask doubts,use tools, generate code, documentation, and more.",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run dev",
+    "build": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run build",
+    "start": "pnpm -w -r --filter \"./server...\" run start",
+    "lint": "pnpm -w -r --parallel --filter \"./client...\" --filter \"./server...\" run lint",
+    "test": "pnpm -w -r --filter \"./client...\" --filter \"./server...\" run test"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "dependencies": {},
+  "devDependencies": {}
 }

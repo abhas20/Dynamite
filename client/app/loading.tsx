@@ -23,7 +23,7 @@ const Loader = () => {
             Almost There...
           </div>
           <div className="text-[#9e9e9e] text-sm opacity-80 animate-fadeIn">
-            <p>We're getting everything ready for you...</p>
+            <p>We&apos;re getting everything ready for you...</p>
             <p>Just relax for a moment.</p>
           </div>
         </div>

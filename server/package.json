@@ -8,13 +8,13 @@
     "dynamite": "./src/cli/main.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "dev": "nodemon --exec ts-node src/index.ts",
     "build": "tsup src/index.ts --format esm --clean",
     "start": "node dist/index.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "abhas20",
   "license": "ISC",
   "packageManager": "pnpm@10.22.0",
   "dependencies": {
@@ -46,10 +46,13 @@
     "@types/marked-terminal": "^6.1.1",
     "@types/node": "^24.10.1",
     "@types/pg": "^8.15.6",
+    "@types/supertest": "^7.2.1",
     "nodemon": "^3.1.11",
     "prisma": "^7.1.0",
+    "supertest": "^7.3.1",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.4"
   }
 }
